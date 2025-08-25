@@ -1,0 +1,30 @@
+*JWT Nedir? Ne İşe Yarar?*
+
+JWT = JSON Web Token
+Kısaca: Kullanıcının kimliğini kanıtlayan dijital bir bilet gibi düşün.
+
+🔒 Nasıl çalışır?
+Kullanıcı giriş yapar (email + şifre)
+
+Sunucu bu kullanıcıya özel bir JWT token oluşturur
+
+Token içinde genelde şu bilgiler olur:
+-Kullanıcının ID'si
+-İsmi, e-mail’i
+-Giriş zamanı vs.
+
+Bu token, tarayıcıda saklanır (çerez veya bellek gibi)
+Kullanıcı her sayfa isteğinde bu token ile gelir
+Sunucu token’a bakar, “bu kullanıcı giriş yapmış” mı diye kontrol eder
+
+📦 Neden kullanıyoruz?
+
+Oturum açan kullanıcıyı tanımak için
+Sayfa yenilense bile kullanıcıyı hatırlamak için
+NextAuth bu işi otomatik olarak bizim yerimize yapıyor 
+
+Generic yapı:
+Dashboard'da reusable (tekrar kullanılabilir) kartlar olmalı
+ InfoCard bileşenini, ister kullanıcı sayısı göster, ister satış bilgisi göster, ister performans grafiği
+  her bilgi için ayrı bir kart tasarlamaya gerek yok çünkü elimizde bir tane "generic" kart var (login vs gösteren)
+
